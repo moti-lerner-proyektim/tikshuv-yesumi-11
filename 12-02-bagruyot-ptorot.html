@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בחינות בגרות פתורות — תקשוב יישומי כיתה יא׳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f6f0e3; --cream-2:#efe7d5; --ink:#1e2634; --ink-soft:#4a5468;
+    --gold:#c9971f; --gold-dark:#a97c14; --line:#e2d8c1; --card-bg:#ffffff;
+    --shadow:0 10px 30px rgba(30,38,52,.08);
+    --ok:#2f7d4f; --ok-bg:#e6f3ea; --bad:#b4442f; --bad-bg:#f8e7e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:'Heebo',sans-serif;line-height:1.6;}
+  a{color:inherit;text-decoration:none;}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;
+    border-bottom:1px solid var(--line);background:var(--cream);flex-wrap:wrap;gap:10px;}
+  .topbar .site-name{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;}
+  .topbar .crumbs{font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .topbar .crumbs a{color:var(--gold-dark);font-weight:600;}
+  .topbar .crumbs a:hover{text-decoration:underline;}
+
+  .page-hero{max-width:1180px;margin:0 auto;padding:44px 40px 10px;}
+  .page-hero .tag{display:inline-flex;align-items:center;gap:8px;background:var(--card-bg);
+    border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;color:var(--ink-soft);margin-bottom:18px;}
+  .page-hero .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);}
+  .page-hero h1{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:clamp(28px,4.4vw,44px);line-height:1.3;margin-bottom:16px;}
+  .page-hero p{max-width:820px;color:var(--ink-soft);font-size:16px;line-height:1.8;}
+
+  .unit-wrap{max-width:1180px;margin:0 auto;padding:30px 40px 60px;}
+  .block-label{font-size:13px;font-weight:700;color:var(--gold-dark);letter-spacing:.5px;margin:22px 0 10px;}
+
+  /* dark link cards (same family as the topic pages) */
+  .lcard{display:flex;align-items:center;gap:18px;border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:24px 26px;margin-bottom:16px;transition:transform .18s ease, box-shadow .18s ease;}
+  a.lcard:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,38,52,.2);}
+  .lcard-icon{flex-shrink:0;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+  .lcard-icon svg{width:26px;height:26px;}
+  .lcard-body{flex:1;min-width:0;}
+  .lcard-title{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:18px;color:#f7f3e8;margin-bottom:4px;}
+  .lcard-desc{font-size:13.5px;color:#c3cad6;line-height:1.6;}
+  .lcard-arrow{flex-shrink:0;width:24px;height:24px;}
+  .lcard-badge{flex-shrink:0;font-size:12px;font-weight:700;color:#f3ead0;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;}
+  .c-amber{background:linear-gradient(135deg,#4a3418,#6b4a1f);} .c-amber .lcard-icon{background:rgba(224,182,84,.22);color:#e0b654;} .c-amber .lcard-arrow{color:#e0b654;} .c-amber .lcard-desc{color:#e4d9c3;}
+  .c-navy{background:linear-gradient(135deg,#1e2a3d,#2c3d55);} .c-navy .lcard-icon{background:rgba(201,151,31,.18);color:var(--gold);} .c-navy .lcard-arrow{color:var(--gold);}
+  .c-purple{background:linear-gradient(135deg,#2e2a4d,#3d3766);} .c-purple .lcard-icon{background:rgba(159,140,255,.2);color:#9f8cff;} .c-purple .lcard-arrow{color:#9f8cff;}
+  .c-teal{background:linear-gradient(135deg,#1f3a3d,#2a4d4f);} .c-teal .lcard-icon{background:rgba(95,208,198,.18);color:#5fd0c6;} .c-teal .lcard-arrow{color:#5fd0c6;}
+  .c-muted{background:linear-gradient(135deg,#5b5f68,#6d717a);} .c-muted .lcard-icon{background:rgba(255,255,255,.14);color:#e8e2d2;} .c-muted .lcard-desc{color:#e3e0d8;}
+
+  /* chip bar (סרגל) */
+  .bar{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:22px;}
+  .bar-inner{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-family:'Heebo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--line);
+    background:var(--card-bg);color:var(--ink);border-radius:999px;padding:7px 15px;transition:background .15s,border-color .15s;}
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{background:var(--ink);color:#f7f3e8;border-color:var(--ink);}
+  .chip.soon{color:#9a927f;background:var(--cream-2);}
+  .chip.soon.active{background:#8a8372;color:#fff;border-color:#8a8372;}
+  .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .panel[hidden]{display:none;}
+  .panel h2{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:26px;margin-bottom:6px;}
+  .panel .sub{color:var(--ink-soft);font-size:15px;margin-bottom:16px;}
+
+  .note{background:var(--card-bg);border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:12px;
+    padding:14px 18px;font-size:14.5px;color:var(--ink-soft);line-height:1.7;margin:14px 0;}
+  .note a{color:var(--gold-dark);font-weight:600;text-decoration:underline;}
+  .note strong{color:var(--ink);}
+
+  footer{border-top:1px solid var(--line);padding:26px 40px;text-align:center;font-size:13px;color:var(--ink-soft);}
+  footer a{color:var(--gold-dark);font-weight:600;}
+
+  @media (max-width:700px){
+    .topbar,.page-hero,.unit-wrap{padding-left:18px;padding-right:18px;}
+    .lcard{padding:18px;gap:14px;} .lcard-icon{width:44px;height:44px;}
+    .chip{font-size:13px;padding:6px 12px;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="crumbs">
+      <a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a> ‹
+      <a href="./">תקשוב יישומי</a> ‹
+      <a href="12-chazarot-mivchanim.html">חזרות ומבחנים</a> ‹
+      בחינות פתורות
+    </div>
+    <div class="site-name">תקשוב יישומי · כיתה יא׳</div>
+  </div>
+  <div class="page-hero">
+    <div class="tag"><span class="dot"></span> חזרות ומבחנים · בחינות פתורות</div>
+    <h1>בחינות בגרות פתורות</h1>
+    <p>הצעות פתרון לשאלוני הבגרות במערכות תקשוב. הדרך הנכונה להשתמש בהן: פותרים קודם לבד את השאלון מדף הבגרויות, ורק אחר כך בודקים כאן, שאלה אחרי שאלה.</p>
+  </div>
+  <div class="unit-wrap">
+    <div class="note"><strong>קרדיט:</strong> הצעות הפתרון בדף זה נכתבו בידי אתר מגמת תקשוב Tikshuv-CCNA ובעל האתר, ומובאות כאן עם קרדיט מלא ותודה. אלה הצעות פתרון ולא פתרון רשמי של משרד החינוך. למקור ולחומרים נוספים: <a href="https://tikshuv-ccna.com/%d7%9e%d7%91%d7%97%d7%a0%d7%99-%d7%91%d7%92%d7%a8%d7%95%d7%aa-%d7%aa%d7%a7%d7%a9%d7%95%d7%91/" target="_blank" rel="noopener">דף מבחני הבגרות באתר Tikshuv-CCNA</a> · <a href="https://tikshuv-ccna.com/" target="_blank" rel="noopener">tikshuv-ccna.com</a></div>
+    <div class="bar" role="tablist" aria-label="בחירת שנה">
+      <div class="bar-inner">
+        <button class="chip soon" type="button" role="tab" data-panel="y2018">2018</button>
+        <button class="chip soon" type="button" role="tab" data-panel="y2019">2019</button>
+        <button class="chip" type="button" role="tab" data-panel="y2020">2020</button>
+        <button class="chip" type="button" role="tab" data-panel="y2021">2021</button>
+        <button class="chip" type="button" role="tab" data-panel="y2022">2022</button>
+        <button class="chip" type="button" role="tab" data-panel="y2023">2023</button>
+        <button class="chip" type="button" role="tab" data-panel="y2024">2024</button>
+        <button class="chip" type="button" role="tab" data-panel="y2025">2025</button>
+        <button class="chip" type="button" role="tab" data-panel="y2026" data-default>2026</button>
+        <button class="chip soon" type="button" role="tab" data-panel="y2027">2027</button>
+        <button class="chip soon" type="button" role="tab" data-panel="y2028">2028</button>
+        <button class="chip soon" type="button" role="tab" data-panel="y2029">2029</button>
+        <button class="chip soon" type="button" role="tab" data-panel="y2030">2030</button>
+      </div>
+    </div>
+    <section class="panel" id="y2018" role="tabpanel" hidden>
+      <h2>בגרות תשע"ח · 2018 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381</div>
+      <div class="note">לבחינה זו עדיין אין כאן הצעת פתרון. השאלון עצמו נמצא בדף <a href="12-01-bagruyot.html#y2018">בחינות הבגרות</a>.</div>
+    </section>
+    <section class="panel" id="y2019" role="tabpanel" hidden>
+      <h2>בגרות תשע"ט · 2019 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381</div>
+      <div class="note">לבחינה זו עדיין אין כאן הצעת פתרון. השאלון עצמו נמצא בדף <a href="12-01-bagruyot.html#y2019">בחינות הבגרות</a>.</div>
+    </section>
+    <section class="panel" id="y2020" role="tabpanel" hidden>
+      <h2>בגרות תש"ף · 2020 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381 · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2020.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תש"ף (2020)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2020">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2020 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2021" role="tabpanel" hidden>
+      <h2>בגרות תשפ"א · 2021 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381 · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2021.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"א (2021)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2021">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2021 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2022" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ב · 2022 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381 · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2022.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ב (2022)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2022">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2022 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2023" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ג · 2023 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791367 (בחינה מתוקשבת) · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2023.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ג (2023)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+      <div class="note">הצעת הפתרון של תשפ"ג היא לבחינה המתוקשבת (שאלון 791367), ולא לשאלון בכתב 791381 שבדף הבגרויות.</div>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2023">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2023 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2024" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ד · 2024 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381 · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2024.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ד (2024)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2024">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2024 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2025" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ה · 2025 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381 · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2025.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ה (2025)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2025">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2025 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2026" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ו · 2026 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381 · הצעת פתרון: אתר מגמת תקשוב Tikshuv-CCNA</div>
+    <a class="lcard c-teal" href="12-ptor-2026.pdf" target="_blank" rel="noopener">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M9.5 15l2 2 4-4.5"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ו (2026)</div>
+        <div class="lcard-desc">קובץ PDF עם השאלון והתשובות. הצעת הפתרון נכתבה בידי אתר מגמת תקשוב Tikshuv-CCNA. נפתח בטאב חדש.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+      <div class="note">בקובץ של תשפ"ו חסרים עמודי השער וההוראות (עמודים 1–3).</div>
+    <a class="lcard c-navy" href="12-01-bagruyot.html#y2026">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">השאלון הרשמי, ללא פתרון</div>
+        <div class="lcard-desc">לפתרון עצמי לפני הבדיקה: שאלון 2026 מתוך מאגר משרד החינוך.</div>
+      </div>
+      <div class="lcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
+    </section>
+    <section class="panel" id="y2027" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ז · 2027 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381</div>
+    <div class="lcard c-muted">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ז (2027)</div>
+        <div class="lcard-desc">הצעת הפתרון תתווסף כאן אחרי הבחינה.</div>
+      </div>
+      <div class="lcard-badge">בקרוב</div>
+    </div>
+    </section>
+    <section class="panel" id="y2028" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ח · 2028 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381</div>
+    <div class="lcard c-muted">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ח (2028)</div>
+        <div class="lcard-desc">הצעת הפתרון תתווסף כאן אחרי הבחינה.</div>
+      </div>
+      <div class="lcard-badge">בקרוב</div>
+    </div>
+    </section>
+    <section class="panel" id="y2029" role="tabpanel" hidden>
+      <h2>בגרות תשפ"ט · 2029 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381</div>
+    <div class="lcard c-muted">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תשפ"ט (2029)</div>
+        <div class="lcard-desc">הצעת הפתרון תתווסף כאן אחרי הבחינה.</div>
+      </div>
+      <div class="lcard-badge">בקרוב</div>
+    </div>
+    </section>
+    <section class="panel" id="y2030" role="tabpanel" hidden>
+      <h2>בגרות תש"צ · 2030 — הצעת פתרון</h2>
+      <div class="sub">מערכות תקשוב · שאלון 791381</div>
+    <div class="lcard c-muted">
+      <div class="lcard-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="lcard-body">
+        <div class="lcard-title">הצעת פתרון — בגרות תש"צ (2030)</div>
+        <div class="lcard-desc">הצעת הפתרון תתווסף כאן אחרי הבחינה.</div>
+      </div>
+      <div class="lcard-badge">בקרוב</div>
+    </div>
+    </section>
+  </div>
+
+  <footer>
+    חלק מפרויקט <a href="https://moti-lerner-proyektim.github.io/">לומדים בעצמי</a> · מוטי לרנר
+  </footer>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-panel]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function show(id, push){
+    var found = false;
+    panels.forEach(function(p){ var on = p.id === id; p.hidden = !on; if(on) found = true; });
+    if(!found) return false;
+    chips.forEach(function(c){ var on = c.getAttribute('data-panel') === id;
+      c.classList.toggle('active', on); c.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if(push){ try{ history.replaceState(null, '', '#' + id); }catch(e){} }
+    return true;
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){
+    show(c.getAttribute('data-panel'), true);
+    var bar = document.querySelector('.bar');
+    if(bar && bar.getBoundingClientRect().top < 0){ bar.scrollIntoView({behavior:'smooth'}); }
+  }); });
+  var h = (location.hash || '').replace('#','');
+  if(!(h && show(h, false))){ var def = document.querySelector('.chip[data-default]') || chips[0]; if(def) show(def.getAttribute('data-panel'), false); }
+})();
+</script>
+
+</body>
+</html>
