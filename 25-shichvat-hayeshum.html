@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>שכבת היישום (Application Layer) — תקשוב יישומי כיתה יא׳</title>
+<title>שכבת היישום (אפליקציה) — תקשוב יישומי כיתה יא׳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -140,12 +140,26 @@
   footer{border-top:1px solid var(--line);padding:26px 40px;text-align:center;font-size:13px;color:var(--ink-soft);}
   footer a{color:var(--gold-dark);font-weight:600;}
 </style>
+<!-- yt-shorts-css:start -->
 <style>
-  /* skeleton unit: resources not published yet */
-  .is-soon{cursor:default;}
-  .is-soon:hover{transform:none;box-shadow:var(--shadow);}
-  .gem-link-card-wide .soon-badge{color:#f7f3e8;background:rgba(224,182,84,.22);}
+  .yt-shorts{margin-top:34px;}
+  .yt-shorts-head{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:22px;color:#1e2a3d;margin-bottom:6px;}
+  .yt-shorts-sub{font-size:14px;color:#6b6457;margin-bottom:16px;}
+  .yt-shorts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  @media (max-width:760px){ .yt-shorts-grid{grid-template-columns:1fr;} }
+  .yt-card{display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:linear-gradient(135deg,#1e2a3d,#2c3d55);border:1px solid rgba(201,151,31,.25);
+    border-radius:14px;padding:16px 18px;box-shadow:0 8px 22px rgba(30,38,52,.12);
+    transition:transform .18s ease, box-shadow .18s ease;}
+  .yt-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,38,52,.2);}
+  .yt-card-icon{flex-shrink:0;width:42px;height:42px;border-radius:10px;background:rgba(201,151,31,.18);
+    display:flex;align-items:center;justify-content:center;color:#c9971f;}
+  .yt-card-icon svg{width:22px;height:22px;}
+  .yt-card-body{flex:1;min-width:0;}
+  .yt-card-title{font-family:'Heebo',sans-serif;font-weight:600;font-size:15px;line-height:1.45;color:#f7f3e8;margin-bottom:3px;}
+  .yt-card-desc{font-size:12.5px;color:#c3cad6;}
 </style>
+<!-- yt-shorts-css:end -->
 </head>
 <body>
 
@@ -158,53 +172,104 @@
   </div>
 
   <div class="page-hero">
-    <div class="tag"><span class="dot"></span> יחידה 16 · שכבה 7 — שכבת היישום</div>
-    <h1>שכבת היישום (Application Layer)</h1>
-    <p>הפרוטוקולים שהמשתמש פוגש בפועל: DNS, DHCP, SMTP, POP3, IMAP, FTP, TFTP, HTTP, HTTPS, SSH ו-TELNET — על מה כל אחד אחראי, מה מספר הפורט שלו והאם הוא עובד מעל TCP או UDP, ומבנה ה-DNS ההיררכי ופקודת nslookup.</p>
+    <div class="tag"><span class="dot"></span> יחידה 16 · שכבת היישום (Layer 7)</div>
+    <h1>שכבת היישום (אפליקציה): השירותים שאנחנו פוגשים ברשת</h1>
+    <p>השכבה שבה המשתמש פוגש את הרשת — DNS שמתרגם שמות לכתובות, DHCP שמחלק כתובות אוטומטית, HTTP ו-HTTPS לגלישה, SMTP, POP3 ו-IMAP לדואר, FTP ו-TFTP להעברת קבצים, ו-Telnet ו-SSH לניהול מרחוק. מטה תמצאו מדריך לימוד אינטראקטיבי שילווה אתכם בכל שירות, לצד מצגת, סרטון הסבר ואוסף שאלות לחזרה.</p>
   </div>
 
   <div class="unit-wrap">
 
     <div class="block-label">מדריך לימוד — מנחה היחידה</div>
-    <div class="gem-link-card-wide is-soon">
+    <a class="gem-link-card-wide" href="25-madrich-shichvat-hayeshum.html">
       <div class="gem-link-icon-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg></div>
       <div class="gem-link-body-wide">
-        <div class="gem-link-title-wide">מדריך לימוד — שכבת היישום</div>
-        <div class="gem-link-desc-wide">מדריך לימוד אינטראקטיבי, עם הקראה — יתווסף בהמשך</div>
+        <div class="gem-link-title-wide">יעל — ארכיטקטית הרשת של בית הספר</div>
+        <div class="gem-link-desc-wide">מלווה אתכם בכל השירותים שרצים ברשת: תפקיד שכבה 7, DNS, DHCP, HTTP ו-HTTPS, דואר, FTP ו-TFTP, Telnet ו-SSH, ואבולוציית האבטחה. מדריך לימוד אינטראקטיבי, עם הקראה</div>
       </div>
-      <div class="soon-badge">בקרוב</div>
-    </div>
+      <div class="gem-link-arrow-wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
-    <div class="block-label">מצגת — שכבת היישום</div>
-    <div class="pres-link-card is-soon">
+    <div class="block-label">מצגת — ארכיטקטורת שכבת האפליקציה</div>
+    <a class="pres-link-card" href="https://notebook.google.com/notebook/f61fb317-6b0e-49ad-9bf9-ebb9764f1565/artifact/256db576-d4e3-4410-a29d-8b37b931eaea?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
       <div class="pres-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
       <div class="pres-link-body">
-        <div class="pres-link-title">מצגת — שכבת היישום</div>
-        <div class="pres-link-desc">המצגת של היחידה תתווסף בהמשך</div>
+        <div class="pres-link-title">מצגת — ארכיטקטורת שכבת האפליקציה</div>
+        <div class="pres-link-desc">DNS, DHCP, HTTP ו-HTTPS, דואר, FTP, Telnet ו-SSH, ואבולוציית האבטחה — נפתחת בטאב חדש</div>
       </div>
-      <div class="soon-badge">בקרוב</div>
-    </div>
+      <div class="pres-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
-    <div class="block-label">סרטון — שכבת היישום</div>
-    <div class="video-link-card is-soon">
+    <div class="block-label">סרטון — מבוא לשכבת היישום</div>
+    <a class="video-link-card" href="https://notebook.google.com/notebook/f61fb317-6b0e-49ad-9bf9-ebb9764f1565/artifact/4cf03080-38f1-4d4f-90bb-65ddc36c45f4?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
       <div class="video-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg></div>
       <div class="video-link-body">
-        <div class="video-link-title">סרטון הסבר — שכבת היישום</div>
-        <div class="video-link-desc">סרטון ההסבר של היחידה יתווסף בהמשך</div>
+        <div class="video-link-title">סרטון הסבר — מבוא לשכבת היישום</div>
+        <div class="video-link-desc">סרטון ההסבר של היחידה — נפתח בטאב חדש</div>
       </div>
-      <div class="soon-badge">בקרוב</div>
-    </div>
+      <div class="video-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
     <div class="block-label">אוסף שאלות לחזרה — שכבת היישום</div>
-    <div class="quiz-link-card is-soon">
+    <a class="quiz-link-card" href="https://notebook.google.com/notebook/f61fb317-6b0e-49ad-9bf9-ebb9764f1565/artifact/42669d31-ac2c-4310-b7dc-33c8ce684134?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_" target="_blank" rel="noopener">
       <div class="quiz-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 1.8-2.5 3.5"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></div>
       <div class="quiz-link-body">
-        <div class="quiz-link-title">אוסף שאלות לחזרה — שכבת היישום</div>
-        <div class="quiz-link-desc">שאלות לבדיקה עצמית על נושאי היחידה — יתווספו בהמשך</div>
+        <div class="quiz-link-title">בוחן — שכבת היישום</div>
+        <div class="quiz-link-desc">שאלות לבדיקה עצמית על נושאי היחידה — נפתח בטאב חדש</div>
       </div>
-      <div class="soon-badge">בקרוב</div>
-    </div>
+      <div class="quiz-link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
+    </a>
 
+
+    <!-- yt-shorts:start -->
+    <div class="yt-shorts">
+      <div class="yt-shorts-head">סרטונים קצרים ביוטיוב</div>
+      <div class="yt-shorts-sub">הסברים קצרים מערוץ tikshuv-CCNA על הנושאים של היחידה</div>
+      <div class="yt-shorts-grid">
+        <a class="yt-card" href="https://www.youtube.com/shorts/ToaXN0MWNDM" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">לקוח-שרת מול עמית לעמית (Client-Server vs P2P)</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/HI50gEYMn8w" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">מה זה פרוטוקול? ומה זה TCP/IP</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/7ILazx-rXnA" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">מודל OSI: שבע השכבות במבט אחד</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/F258ITbXNDo" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">TCP/IP מול OSI: ההבדל בין שני המודלים</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/xCPWqRuYOgk" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">כתובת IP — כללים, כתובות שמורות, סטטי ודינמי (DHCP)</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+        <a class="yt-card" href="https://www.youtube.com/shorts/5ZM0sd52stk" target="_blank" rel="noopener">
+          <div class="yt-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="currentColor"/></svg></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">Wireshark: איך רואים הודעות שעוברות ברשת?</div>
+            <div class="yt-card-desc">סרטון קצר ביוטיוב — נפתח בטאב חדש</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <!-- yt-shorts:end -->
   </div>
 
   <footer>
