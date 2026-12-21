@@ -712,9 +712,9 @@
         <div class="q-stem"><span class="q-num">4.</span>איזו פקודה ב-Windows מציגה את החיבורים הפעילים ואת הפורטים?</div>
         <div class="opts">
           <button class="opt" type="button" data-ok="1"><span class="letter"></span><span>netstat</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ping</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>nslookup</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ipconfig</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>tracert</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>getmac</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>pathping</span></button>
         </div>
         <div class="expl"><span class="verdict"></span>netstat מציגה את חיבורי ה-TCP ואת הפורטים המקומיים והמרוחקים.</div>
       </div>
@@ -779,8 +779,8 @@
         <div class="opts">
           <button class="opt" type="button" data-ok="1"><span class="letter"></span><span>ip default-gateway</span></button>
           <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip route</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>default-router</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip helper-address</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>gateway enable</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip gateway-address</span></button>
         </div>
         <div class="expl"><span class="verdict"></span>ip default-gateway מגדירה במתג לאן לשלוח תעבורה לרשתות אחרות.</div>
       </div>
@@ -970,9 +970,9 @@
         <div class="q-stem"><span class="q-num">4.</span>איזו פקודה בממשק נתב מגדירה אותו כלקוח DHCP, שמקבל כתובת אוטומטית?</div>
         <div class="opts">
           <button class="opt" type="button" data-ok="1"><span class="letter"></span><span>ip address dhcp</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip helper-address</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip dhcp pool</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip dhcp excluded-address</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip dhcp client enable</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip address auto</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>dhcp-client start</span></button>
         </div>
         <div class="expl"><span class="verdict"></span>כך מקבל נתב ביתי כתובת מספק האינטרנט בממשק החיצוני.</div>
       </div>
@@ -1157,7 +1157,7 @@
           <button class="opt" type="button" data-ok="1"><span class="letter"></span><span>ip route 0.0.0.0 0.0.0.0 200.1.1.1</span></button>
           <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip route 255.255.255.255 0.0.0.0 200.1.1.1</span></button>
           <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>ip route 0.0.0.0 255.255.255.255 200.1.1.1</span></button>
-          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>default-router 200.1.1.1</span></button>
+          <button class="opt" type="button" data-ok="0"><span class="letter"></span><span>gateway 200.1.1.1</span></button>
         </div>
         <div class="expl"><span class="verdict"></span>נתיב ברירת מחדל מתאים לכל יעד: רשת 0.0.0.0 עם מסכה 0.0.0.0.</div>
       </div>
